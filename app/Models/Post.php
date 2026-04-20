@@ -9,6 +9,16 @@ class Post extends Model {
         return $stmt->fetchAll();
     }
 
+    // Insert a new post record
+    public function create(array $data) {
+        $stmt = $this->db->prepare("INSERT INTO posts (title, content, created_at) VALUES (?, ?, ?)");
+        return $stmt->execute([
+            $data['title'], 
+            $data['content'],
+            $data['created_at']
+        ]);
+    }
+
     // Fetch a single post by its ID
     public function find($id) {
         $stmt = $this->db->prepare("SELECT * FROM posts WHERE id = ?");

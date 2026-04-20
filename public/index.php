@@ -32,13 +32,21 @@ use App\Core\Router;
 $router = new Router();
 
 // 2. Define our Routes (The Map)
+$router->get('', 'PostController@index');
 $router->get('home', 'PostController@index');
 $router->get('post/create', 'PostController@create');
+$router->post('post/store', 'PostController@store');
 
 // 3. Capture the current request
 $uri = trim(parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH), '/');
-$uri = str_replace('ITE03_MVC/', '', $uri);
-if ($uri === '' || $uri === 'index.php') { $uri = 'home'; }
+$baseUri = trim(str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME'])), '/');
+if ($baseUri !== '' && strpos($uri, $baseUri) === 0) {
+    $uri = ltrim(substr($uri, strlen($baseUri)), '/');
+}
+
+if ($uri === '' || $uri === 'index.php') {
+    $uri = 'home';
+}
 
 $method = $_SERVER['REQUEST_METHOD'];
 

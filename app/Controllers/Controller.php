@@ -11,12 +11,12 @@ abstract class Controller {
         ob_start();
         
         // 3. Load the specific view file
-        include __DIR__ . "/../views/{$viewName}.php";
+        include __DIR__ . "/../../views/{$viewName}.php";
         
         // 4. Save the view content and stop capturing
         $content = ob_get_clean();
 
         // 5. Load the master layout (which uses $content)
-        include __DIR__ . "/../views/layouts/main.php";
+        include __DIR__ . "/../../views/layouts/main.php";
     }
 }

@@ -7,11 +7,10 @@ class Database {
     public static function getConnection() {
         if (!self::$instance) {
             $host = 'localhost';
-            $db   = 'devblog_db';
+            $db   = 'devlog_db';
             $user = 'root';
             $pass = ''; // Default for XAMPP
             $charset = 'utf8mb4';
-
             $dsn = "mysql:host=$host;dbname=$db;charset=$charset";
             
             $options = [
