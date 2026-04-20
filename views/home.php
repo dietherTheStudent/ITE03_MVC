@@ -1,6 +1,12 @@
 <h1>Welcome to the Blog</h1>
-<p>This content is being loaded from a separate view file!</p>
-<ul>
-    <li>Post 1: Learning PHP MVC</li>
-    <li>Post 2: How Autoloaders Work</li>
-</ul>
+<a href="/ite3/post/create">Add New Post</a>
+<hr>
+
+<?php foreach ($posts as $post): ?>
+    <div>
+        <h3><?= htmlspecialchars($post['title']) ?></h3>
+        <p><?= htmlspecialchars($post['content']) ?></p>
+        <small>Posted on: <?= $post['created_at'] ?></small>
+    </div>
+    <hr>
+<?php endforeach; ?>
