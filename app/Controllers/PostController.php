@@ -53,6 +53,7 @@ class PostController extends Controller {
         $postModel = new Post();
         $postModel->create($title, $slug, $content);
 
+        $_SESSION['flash'] = 'Success! Post published.';
         header('Location: /ite3/home');
         exit;
     }
@@ -88,7 +89,10 @@ class PostController extends Controller {
             $postModel = new Post();
             $post = $postModel->find($id);
             return $this->render('post-edit', [
-                'post' => $post,
+                'post' => array_merge($post, [
+                    'title' => $title,
+                    'content' => $content,
+                ]),
                 'errors' => Validator::getErrors()
             ]);
         }
@@ -99,6 +103,7 @@ class PostController extends Controller {
         $postModel = new Post();
         $postModel->update($id, $title, $slug, $content);
 
+        $_SESSION['flash'] = 'Success! Post updated.';
         header('Location: /ite3/home');
         exit;
     }
@@ -108,6 +113,7 @@ class PostController extends Controller {
         $postModel = new Post();
         $postModel->delete($id);
 
+        $_SESSION['flash'] = 'Success! Post deleted.';
         header('Location: /ite3/home');
         exit;
     }

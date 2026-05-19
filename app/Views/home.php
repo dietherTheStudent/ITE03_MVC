@@ -7,7 +7,7 @@
 <?php else: ?>
     <ul>
         <?php foreach ($posts as $post): ?>
-            <li>
+            <li class="reveal">
                 <strong>
                     <a href="/ite3/post/<?= htmlspecialchars($post['slug']) ?>" style="text-decoration: none; color: inherit;">
                         <?= htmlspecialchars($post['title']) ?>
@@ -23,7 +23,7 @@
                 
                 <div class="actions">
                     <a href="/ite3/post/edit/<?= $post['id'] ?>">Edit</a>
-                    <a href="/ite3/post/delete/<?= $post['id'] ?>" class="delete" onclick="return confirm('Are you sure?')">Delete</a>
+                    <a href="/ite3/post/delete/<?= $post['id'] ?>" class="delete-btn">Delete</a>
                 </div>
             </li>
         <?php endforeach; ?>

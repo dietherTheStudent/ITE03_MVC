@@ -65,7 +65,163 @@ li {
 
 .actions { margin-top: 1rem; border-top: 1px solid var(--border); padding-top: 1rem; }
 .actions a { color: var(--primary); font-weight: 600; text-decoration: none; margin-right: 1rem; }
-.actions a.delete { color: #ef4444; }
+.actions a.delete,
+.actions a.delete-btn { color: #ef4444; }
+
+/* Buttons */
+.btn {
+    display: inline-block;
+    padding: 0.6rem 1.25rem;
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+}
+.btn:hover { background: var(--primary-hover); }
+.btn-secondary { background: var(--text-muted); }
+.btn-secondary:hover { background: #475569; }
+.btn-danger { background: #ef4444; }
+.btn-danger:hover { background: #dc2626; }
+
+/* Modal — hidden until JS adds .active and removes [hidden] */
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(4px);
+}
+.modal-overlay[hidden] { display: none !important; }
+.modal-overlay.active { display: flex !important; }
+
+.modal-overlay.active .modal-content {
+    animation: modal-in 0.25s ease;
+}
+@keyframes modal-in {
+    from { opacity: 0; transform: scale(0.95) translateY(-10px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.modal-content {
+    background: var(--card);
+    padding: 2rem;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    max-width: 400px;
+    width: 90%;
+    text-align: center;
+}
+.modal-content h3 { margin-bottom: 0.5rem; }
+.modal-content p { color: var(--text-muted); margin-bottom: 1.5rem; }
+.modal-btns { display: flex; gap: 1rem; justify-content: center; }
+
+/* 2. Toast Container */
+#toast-container { position: fixed; bottom: 2rem; right: 2rem; z-index: 2000; display: flex; flex-direction: column; gap: 0.75rem; }
+
+.toast {
+    background: var(--text);
+    color: #fff;
+    padding: 1rem 1.25rem;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    min-width: 260px;
+    overflow: hidden;
+    animation: toast-in 0.3s ease;
+}
+.toast-progress {
+    height: 3px;
+    background: var(--primary);
+    width: 100%;
+    margin-top: 0.75rem;
+    border-radius: 2px;
+    transition: width 3s linear;
+}
+@keyframes toast-in {
+    from { opacity: 0; transform: translateX(20px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+/* Page header */
+.page-header { margin-bottom: 2rem; }
+.page-header h1 { margin-bottom: 0.25rem; }
+.page-subtitle { color: var(--text-muted); }
+
+/* Form card (create / edit post) */
+.form-card {
+    background: var(--card);
+    padding: 2rem;
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+    max-width: 640px;
+}
+
+.post-form { display: flex; flex-direction: column; gap: 1.25rem; }
+
+.form-group { display: flex; flex-direction: column; gap: 0.35rem; }
+
+.form-group label {
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: var(--text);
+}
+
+.form-control {
+    width: 100%;
+    padding: 0.65rem 0.85rem;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 1rem;
+    color: var(--text);
+    background: var(--bg);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.form-control:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
+    background: var(--card);
+}
+
+textarea.form-control {
+    resize: vertical;
+    min-height: 140px;
+}
+
+.form-error {
+    color: #ef4444;
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+
+.form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 0.5rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--border);
+}
+
+/* 3. Reveal Animation Class (only when JS is enabled) */
+.js .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+.js .reveal.show {
+    opacity: 1;
+    transform: translateY(0);
+}
 
 /* Responsive Layout */
 @media (max-width: 768px) {
